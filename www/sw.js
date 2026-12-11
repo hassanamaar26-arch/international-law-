@@ -1,4 +1,4 @@
-const V='dawli-1';
+const V='dawli-3';
 const FILES=['./','index.html','css/app.css','js/app.js','data/lessons.js','data/quiz.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png',
 'fonts/plex-arabic-400-normal.woff2','fonts/plex-arabic-600-normal.woff2','fonts/plex-arabic-700-normal.woff2','fonts/plex-latin-400-normal.woff2','fonts/plex-latin-600-normal.woff2','fonts/plex-latin-700-normal.woff2',
 'fonts/cairo-arabic-700-normal.woff2','fonts/cairo-arabic-800-normal.woff2','fonts/cairo-arabic-900-normal.woff2','fonts/cairo-latin-700-normal.woff2','fonts/cairo-latin-800-normal.woff2','fonts/cairo-latin-900-normal.woff2'];
