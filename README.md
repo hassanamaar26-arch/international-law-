@@ -2,5 +2,5 @@
 
 تطبيق دراسي لمادة القانون الدولي العام (المرحلة الثالثة، كلية القانون) بأسلوب القصص الواقعية: 36 درساً في ثلاثة أبواب، و359 سؤالاً خماسياً، و141 بطاقة للفخاخ وطرق الحفظ.
 
-- نسخة الويب: https://hassanamaar26-arch.github.io/international-law/
+- نسخة الويب: https://hassanamaar26-arch.github.io/international-law-/
 - تطبيق أندرويد: ملف APK في صفحة Releases.
