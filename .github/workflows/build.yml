@@ -31,11 +31,6 @@ jobs:
           python tools/build_data.py
           sed -i "s/dawli-[0-9a-z_]*'/dawli-${GITHUB_RUN_NUMBER}'/" www/sw.js
 
-      - name: Upload web for Pages
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: www
-
       - name: Copy web into Android assets
         run: |
           mkdir -p android/app/src/main/assets
@@ -71,7 +66,11 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -o pipefail
-          gradle -p android assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log
+          for i in 1 2 3; do
+            gradle -p android assembleRelease --no-daemon --stacktrace 2>&1 | tee build.log && break
+            [ $i = 3 ] && exit 1
+            echo "Retry $i after a pause (Maven may be throttling)"; sleep 90
+          done
           cp android/app/build/outputs/apk/release/app-release.apk international-law.apk
 
       - name: Report build failure as an issue
@@ -94,8 +93,23 @@ jobs:
           files: international-law.apk
           make_latest: true
 
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install markdown
+          python tools/build_data.py
+          sed -i "s/dawli-[0-9a-z_]*'/dawli-${GITHUB_RUN_NUMBER}'/" www/sw.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+
   pages:
-    needs: build
+    needs: web
     runs-on: ubuntu-latest
     environment:
       name: github-pages
