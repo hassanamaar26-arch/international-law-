@@ -6,7 +6,7 @@ const IS_APP = /DawliApp/.test(navigator.userAgent);
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const app = $('#app'), nav = $('#nav');
-const AR = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const AR = n => String(n);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const LET = ['أ', 'ب', 'ج', 'د', 'هـ'];
 const DAY = 864e5;
@@ -519,25 +519,4 @@ matchMedia('(prefers-color-scheme: light)').addEventListener && matchMedia('(pre
 route();
 setTimeout(() => { const sp = $('#splash'); if (sp) { sp.style.opacity = 0; setTimeout(() => sp.remove(), 400); } }, 350);
 if ('serviceWorker' in navigator && !IS_APP && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-})();
-
-/* ---------- أرقام عربية (١٢٣) في كل الواجهة ---------- */
-(function () {
-  const D = '٠١٢٣٤٥٦٧٨٩', SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1 };
-  const fix = s => s.replace(/[0-9]/g, d => D[d]).replace(/%/g, '٪');
-  function walk(n) {
-    if (n.nodeType === 3) { if (/[0-9%]/.test(n.nodeValue)) n.nodeValue = fix(n.nodeValue); return; }
-    if (n.nodeType !== 1 || SKIP[n.nodeName]) return;
-    for (const a of ['placeholder', 'aria-label', 'title']) { const v = n.getAttribute && n.getAttribute(a); if (v && /[0-9]/.test(v)) n.setAttribute(a, fix(v)); }
-    for (let c = n.firstChild; c; c = c.nextSibling) walk(c);
-  }
-  let busy = false;
-  const mo = new MutationObserver(ms => {
-    if (busy) return; busy = true;
-    for (const m of ms) { if (m.type === 'characterData') walk(m.target); else m.addedNodes.forEach(walk); }
-    mo.takeRecords(); busy = false;
-  });
-  const start = () => { walk(document.body); mo.observe(document.body, { childList: true, subtree: true, characterData: true }); };
-  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
-  document.title = fix(document.title);
 })();
